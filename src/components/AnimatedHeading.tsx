@@ -8,6 +8,7 @@ interface AnimatedHeadingProps {
   direction?: "left-to-right" | "right-to-left";
   className?: string;
   tag?: "h2" | "h3" | "h4" | "h5" | "span";
+  scrollDrift?: boolean;
 }
 
 export function AnimatedHeading({
@@ -15,6 +16,7 @@ export function AnimatedHeading({
   direction = "left-to-right",
   className = "",
   tag = "h2",
+  scrollDrift = true,
 }: AnimatedHeadingProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef, { once: true, margin: "0px 0px -8% 0px" });
@@ -50,7 +52,7 @@ export function AnimatedHeading({
         transition={{ duration: 0.7, ease: EASE }}
       >
         <MotionTag
-          style={isMobile ? {} : { x }}
+          style={isMobile || !scrollDrift ? undefined : { x }}
           className={`font-display ${className.includes("whitespace-") ? "" : "whitespace-nowrap"} ${className}`}
         >
           {title}

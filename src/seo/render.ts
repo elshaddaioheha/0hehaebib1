@@ -7,6 +7,7 @@
  */
 import { experiences, expertiseItems, projects, secondaryServices, skillCategories } from "../data/portfolioData";
 import { about, faqs, site } from "../data/site";
+import { caseStudyPath, caseStudyProjects, type CaseStudyProject } from "../data/caseStudies";
 
 const esc = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,23 +17,25 @@ const abs = (path: string) => new URL(path, site.url).toString();
 const id = (fragment: string) => `${site.url}#${fragment}`;
 
 /** Title, description, canonical, identity links and social-card tags for <head>. */
-export function renderHeadMeta(): string {
-  const shareTitle = `${site.name} — Web Developer for Hire`;
+export function renderHeadMeta(project?: CaseStudyProject): string {
+  const title = project ? `${project.title} | ${site.name}` : site.title;
+  const description = project?.desc ?? site.description;
+  const url = project ? abs(caseStudyPath(project.caseStudy.slug)) : site.url;
   const imageAlt = `${site.name}, ${site.jobTitle} working in React, Next.js, Tailwind CSS and Node.js`;
   const xHandle = "@" + new URL(site.socials.find((s) => s.href.includes("x.com"))?.href ?? "https://x.com/").pathname.slice(1);
   return [
-    `<title>${esc(site.title)}</title>`,
-    `<meta name="description" content="${esc(site.description)}">`,
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}">`,
     `<meta name="author" content="${esc(site.name)}">`,
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`,
-    `<link rel="canonical" href="${site.url}">`,
+    `<link rel="canonical" href="${esc(url)}">`,
     ...site.socials.map((s) => `<link rel="me" href="${esc(s.href)}">`),
-    `<meta property="og:type" content="profile">`,
+    `<meta property="og:type" content="${project ? "website" : "profile"}">`,
     `<meta property="og:site_name" content="${esc(site.name)}">`,
     `<meta property="og:locale" content="en_US">`,
-    `<meta property="og:url" content="${site.url}">`,
-    `<meta property="og:title" content="${esc(shareTitle)}">`,
-    `<meta property="og:description" content="${esc(site.description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:image" content="${site.ogImage}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
@@ -41,8 +44,8 @@ export function renderHeadMeta(): string {
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:site" content="${esc(xHandle)}">`,
     `<meta name="twitter:creator" content="${esc(xHandle)}">`,
-    `<meta name="twitter:title" content="${esc(shareTitle)}">`,
-    `<meta name="twitter:description" content="${esc(site.description)}">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${site.ogImage}">`,
     `<meta name="twitter:image:alt" content="${esc(imageAlt)}">`,
   ].join("\n  ");
@@ -73,6 +76,7 @@ export function renderCrawlerContent(): string {
         `<article><h3><a href="${esc(p.link)}">${esc(p.title)}</a> (${esc(p.year)})</h3><p>${esc(p.desc)}</p>` +
         `<p>Built with ${p.techStack.map(esc).join(", ")}.</p>` +
         `<ul>${p.achievements.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` +
+        (p.caseStudy ? `<p><a href="${caseStudyPath(p.caseStudy.slug)}">Read the case study</a></p>` : "") +
         (p.repo ? `<p><a href="${esc(p.repo)}">Source code on GitHub</a></p>` : "") +
         `</article>`,
     )
@@ -97,6 +101,22 @@ export function renderCrawlerContent(): string {
     `<p>Email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><ul>${socials}</ul></section>`,
     `</main>`,
     `</div>`,
+  ].join("\n");
+}
+
+export function renderCaseStudyContent(project: CaseStudyProject): string {
+  const { caseStudy } = project;
+  return [
+    `<main class="seo-fallback">`,
+    `<a href="/#works">Back to selected work</a>`,
+    `<h1>${esc(project.title)}</h1>`,
+    `<p>${esc(caseStudy.title)}</p><p>${esc(caseStudy.intro)}</p>`,
+    `<p>Built with ${project.techStack.map(esc).join(", ")}.</p>`,
+    `<section><h2>The problem</h2><p>${esc(caseStudy.problem)}</p></section>`,
+    `<section><h2>The approach</h2><p>${esc(caseStudy.approach)}</p></section>`,
+    `<section><h2>The outcome</h2><p>${esc(caseStudy.outcome)}</p></section>`,
+    `<p><a href="${esc(project.link)}">${esc(caseStudy.liveLabel ?? "View live project")}</a></p>`,
+    `</main>`,
   ].join("\n");
 }
 
@@ -235,6 +255,9 @@ export function renderSitemap(lastmod: string): string {
     `    <priority>1.0</priority>`,
     ...images.map((src) => `    <image:image><image:loc>${esc(src)}</image:loc></image:image>`),
     `  </url>`,
+    ...caseStudyProjects.map((project) =>
+      `  <url><loc>${esc(abs(caseStudyPath(project.caseStudy.slug)))}</loc><lastmod>${lastmod}</lastmod></url>`,
+    ),
     `</urlset>`,
     "",
   ].join("\n");

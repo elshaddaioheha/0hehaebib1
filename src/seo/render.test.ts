@@ -1,7 +1,9 @@
+import { caseStudyPath, caseStudyProjects } from "../data/caseStudies";
 import { projects } from "../data/portfolioData";
 import { faqs, site } from "../data/site";
 import {
   buildJsonLd,
+  renderCaseStudyContent,
   renderCrawlerContent,
   renderHeadMeta,
   renderJsonLd,
@@ -51,5 +53,22 @@ describe("SEO output", () => {
     const sitemap = renderSitemap("2026-10-01");
     expect(sitemap).toContain(`<loc>${site.url}</loc>`);
     expect(sitemap).toContain("<lastmod>2026-10-01</lastmod>");
+  });
+
+  it("links to each case study and generates its own content and canonical URL", () => {
+    const homepage = renderCrawlerContent();
+    const sitemap = renderSitemap("2026-10-01");
+    expect(caseStudyProjects.map((project) => project.caseStudy.slug)).toEqual([
+      "diamond-girl-pos",
+      "exergy-intelligence",
+    ]);
+    for (const project of caseStudyProjects) {
+      const path = caseStudyPath(project.caseStudy.slug);
+      const url = new URL(path, site.url).href;
+      expect(homepage).toContain('href="' + path + '"');
+      expect(sitemap).toContain("<loc>" + url + "</loc>");
+      expect(renderHeadMeta(project)).toContain('<link rel="canonical" href="' + url + '">');
+      expect(renderCaseStudyContent(project)).toContain(project.caseStudy.outcome);
+    }
   });
 });
