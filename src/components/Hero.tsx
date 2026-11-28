@@ -52,7 +52,7 @@ export function Hero() {
           <Decoration className="h-full w-1/2 -scale-x-100" color="12 22 35" fade="bottom" intensity={0.5} />
         </div>
         <div className="relative z-20 text-ink font-bold tracking-[0.22em] md:tracking-[0.5em] text-[11px] leading-relaxed md:text-sm uppercase text-center pt-2 md:pt-4 px-10 md:px-0 text-balance">
-          <TypingText text="SOFTWARE ENGINEER | FULL STACK DEVELOPER | SOUND DESIGNER" />
+          <TypingText text={site.tagline.toUpperCase()} />
         </div>
 
         <motion.div

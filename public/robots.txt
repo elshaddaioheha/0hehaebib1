@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://oheha.vercel.app/sitemap.xml
+Sitemap: https://ohehaebibi.dev/sitemap.xml

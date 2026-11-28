@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { caseStudyPath } from "../data/caseStudies";
 import type { ProjectItem } from "../types";
 import { AnimatedHeading } from "./AnimatedHeading";
 
@@ -108,6 +109,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           >
             <Github size={16} /> {project.repo ? "GitHub" : "GitHub (soon)"}
           </a>
+          {project.caseStudy && (
+            <a
+              href={caseStudyPath(project.caseStudy.slug)}
+              className={"btn-pill col-span-2 w-full justify-center px-3 text-xs md:w-auto md:px-7 md:text-[0.8125rem] " +
+                (isBlue ? "border-ink/30 text-ink hover:border-ink" : "border-accent/30 text-accent hover:border-accent")}
+              aria-label={`View ${project.title} case study`}
+            >
+              View case study <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          )}
           {project.demo && (
             <a
               href={project.demo}

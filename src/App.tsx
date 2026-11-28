@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { AboutSection } from "./components/AboutSection";
+import { CaseStudyPage } from "./components/CaseStudyPage";
 import { ContactSection } from "./components/ContactSection";
 import { ExperienceTimeline } from "./components/ExperienceTimeline";
 import { ExpertiseSection } from "./components/ExpertiseSection";
@@ -14,6 +15,7 @@ import { SkillsSection } from "./components/SkillsSection";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { WorksSection } from "./components/WorksSection";
 import { useSpotlight } from "./hooks/useSpotlight";
+import { findCaseStudy } from "./data/caseStudies";
 
 const ticker = [
   "Available for work",
@@ -28,25 +30,32 @@ const ticker = [
 
 export default function App() {
   useSpotlight();
+  const path = window.location.pathname;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-bg-dark min-h-screen text-accent">
         <ScrollProgress />
-        <Hero />
-        <Marquee
-          items={ticker}
-          className="border-y border-accent/10 bg-bg-dark"
-          itemClassName="label text-accent/70"
-        />
-        <Navigation />
-        <AboutSection />
-        <SkillsSection />
-        <ExpertiseSection />
-        <ExperienceTimeline />
-        <WorksSection />
-        <FaqSection />
-        <ContactSection />
+        {path.startsWith("/works/") ? (
+          <CaseStudyPage project={findCaseStudy(path)} />
+        ) : (
+          <>
+            <Hero />
+            <Marquee
+              items={ticker}
+              className="border-y border-accent/10 bg-bg-dark"
+              itemClassName="label text-accent/70"
+            />
+            <Navigation />
+            <AboutSection />
+            <SkillsSection />
+            <ExpertiseSection />
+            <ExperienceTimeline />
+            <WorksSection />
+            <FaqSection />
+            <ContactSection />
+          </>
+        )}
         <Footer />
         <ThemeToggle />
         <Analytics />

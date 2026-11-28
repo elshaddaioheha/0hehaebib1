@@ -4,22 +4,24 @@
  * are all generated from this file and portfolioData.ts, so they can't drift apart.
  */
 
+const siteUrl = "https://ohehaebibi.dev/";
+
 export const site = {
   name: "Oheha Ebibi",
-  url: "https://oheha.vercel.app/",
-  jobTitle: "Full-Stack Software Engineer",
+  url: siteUrl,
+  jobTitle: "Full-Stack & Backend Software Engineer",
   // Search-result title: name first for brand searches, then the hiring intent (~60 chars).
-  title: "Oheha Ebibi — Web Developer for Hire | Websites & Redesigns",
+  title: "Oheha Ebibi | Full-Stack & Backend Software Engineer",
   // Search-result snippet (~150 chars): what, for whom, and a call to action.
   description:
-    "Freelance web developer for website development and redesigns. Fast React, Next.js & Node.js websites, web apps and APIs for businesses. Available now.",
-  tagline: "Software Engineer | Full Stack Developer | Sound Designer",
+    "Full-stack and backend engineer building web products, edge APIs and distributed systems with TypeScript, Next.js and Node.js. Available for work.",
+  tagline: "Full-Stack & Backend Software Engineer",
   email: "info@ohehaebibi.dev",
   country: "NG",
   locationLabel: "Remote",
   timezone: "WAT, UTC+1",
-  image: "https://oheha.vercel.app/profile.png",
-  ogImage: "https://oheha.vercel.app/og-image.png",
+  image: new URL("profile.png", siteUrl).href,
+  ogImage: new URL("og-image.png", siteUrl).href,
   socials: [
     { label: "GitHub", href: "https://github.com/elshaddaioheha" },
     { label: "LinkedIn", href: "https://linkedin.com/in/oheha-ebibi" },
@@ -29,11 +31,11 @@ export const site = {
 } as const;
 
 export const about = {
-  lead: "I build full-stack web products with React, Next.js and Node.js, APIs with Fastify and Django, and mobile apps with React Native.",
+  lead: "I build web products, edge APIs and distributed backends with TypeScript, Next.js, Node.js and Cloudflare Workers.",
   paragraphs: [
-    "My core stack is TypeScript, React and Tailwind CSS on the frontend and Node.js on the backend, brought together in Next.js. I use React Native when a product needs to be on phones too. I'm currently building Exergy Intelligence, a cost intelligence platform for fleets and importers, learning Go for distributed systems, and leaning into site reliability engineering and cloud infrastructure.",
-    "My background in data analytics (Google and Telus AI) drives a commitment to data integrity and system optimization. This analytical mindset balances my work as a sound designer.",
-    "A proactive engineer grounded in rigorous CS fundamentals from Harvard CS50, I continue evolving through open source contributions and real-world product delivery.",
+    "I’ve been building software since 2022. My work includes multi-platform POS integrations, biotech backend services, Paystack payments and platforms designed for low-bandwidth connections.",
+    "I’m building Exergy Intelligence, a freight and landed-cost platform for fleets and importers, and learning Go for distributed systems.",
+    "I studied computer science fundamentals through Harvard CS50. Outside of software, I play five-string bass and engineer live audio.",
   ],
 } as const;
 

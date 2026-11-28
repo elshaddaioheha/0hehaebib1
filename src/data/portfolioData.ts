@@ -30,7 +30,7 @@ export const skillCategories = [
   },
   {
     category: "Backend & APIs",
-    skills: ["Node.js", "Express.js", "Fastify", "FastAPI", "Django", "REST APIs", "Zod"],
+    skills: ["Node.js", "Express.js", "Fastify", "FastAPI", "Django", "Cloudflare Workers", "REST APIs", "Zod"],
   },
   {
     category: "Mobile",
@@ -38,7 +38,7 @@ export const skillCategories = [
   },
   {
     category: "Data & Queues",
-    skills: ["MongoDB", "Supabase", "Firebase", "Redis", "BullMQ", "AWS"],
+    skills: ["PostgreSQL", "MongoDB", "Supabase", "Firebase", "Redis", "BullMQ", "AWS"],
   },
   {
     category: "DevOps & Testing",
@@ -132,9 +132,9 @@ export const experiences: ExperienceItem[] = [
   {
     company: "AZ-Genes (Biotech Startup)",
     role: "Backend Developer (Part-time)",
-    period: "Oct 2025 - Present",
-    location: "Remote",
-    desc: "Architecting secure Node.js services and building custom mock servers for offline testing.",
+    period: "Oct 2024 - Mar 2026",
+    location: "Málaga, Spain (Remote)",
+    desc: "Built containerized Node.js backend services and offline QA tools for regulated biotech workflows.",
     highlights: [
       "Containerized services with Docker to standardize environments for regulated biotech data.",
       "Mock servers enable offline QA, unblocking test runs when partner APIs are unavailable.",
@@ -143,10 +143,10 @@ export const experiences: ExperienceItem[] = [
   },
   {
     company: "The Oloja Foundation (Non-Profit)",
-    role: "Lead Full Stack Engineer (Part-time)",
-    period: "Nov 2025 - Present",
+    role: "Contract Developer (Full-Stack)",
+    period: "Nov 2025 - Jan 2026",
     location: "Remote",
-    desc: "Engineering the official platform (Next.js) and optimizing performance for low-bandwidth users in emerging markets.",
+    desc: "Delivered the official Next.js platform with recurring donations and media optimized for low-bandwidth users.",
     highlights: [
       "Built Paystack-powered donor flows and recurring giving journeys.",
       "Edge-rendered pages and media optimization keep TTFB low for emerging markets.",
@@ -182,6 +182,28 @@ export const experiences: ExperienceItem[] = [
 export const projects: ProjectItem[] = [
   {
     year: "2026",
+    title: "Diamond Girl",
+    desc: "Edge API connecting point-of-sale checkouts, online orders and inventory across platforms.",
+    featured: true,
+    category: "backend",
+    link: "https://diamond-girl-api.diamondgirl.workers.dev/",
+    techStack: ["TypeScript", "Cloudflare Workers", "REST", "Webhooks"],
+    achievements: [
+      "Normalizes checkout and webhook events from physical and online sales channels.",
+      "Processes orders idempotently and synchronizes stock and fulfillment across platforms.",
+    ],
+    caseStudy: {
+      slug: "diamond-girl-pos",
+      title: "Multi-platform POS integration",
+      intro: "An edge-deployed API that brings physical and online sales channels together.",
+      problem: "Merchants using terminals and online storefronts need a consistent view of orders and inventory. Duplicate events and fragmented reconciliation can lead to stock discrepancies across channels.",
+      approach: "A TypeScript API on Cloudflare Workers receives and normalizes checkout and webhook events. Idempotent order processing handles retries, and catalog synchronization shares inventory updates across platforms.",
+      outcome: "One shared API gives teams a consistent view of in-store and online inventory and fulfillment.",
+      liveLabel: "Visit live API",
+    },
+  },
+  {
+    year: "2026",
     title: "Exergy Intelligence (in progress)",
     desc: "My startup: cost intelligence for moving goods in volatile markets. Diesel benchmarks by state, corridor trip costing and landed cost for Nigerian fleets and importers, tracking currency, fuel and freight volatility.",
     featured: true,
@@ -194,6 +216,15 @@ export const projects: ProjectItem[] = [
       "API first: a documented REST API powers the app, so corridor and landed costs can flow straight into an ERP or TMS.",
     ],
     media: { src: "/exergy.webp", alt: "Exergy Intelligence landing page", width: 1200, height: 630 },
+    caseStudy: {
+      slug: "exergy-intelligence",
+      title: "Freight and landed-cost intelligence",
+      intro: "A platform in development for Nigerian fleets and importers planning shipments in volatile markets.",
+      problem: "Fleet operators and importers need to account for changing fuel, toll, exchange-rate, duty and tax costs across a journey.",
+      approach: "A Next.js application and documented Fastify API share schemas with background workers backed by Redis and BullMQ. The corridor model prices fuel by refueling state and adds driver, toll and maintenance costs.",
+      outcome: "The platform is designed to show how diesel, freight and exchange rates affect landed cost and margin. Each figure is labelled as observed, estimated or forecast and carries a confidence score.",
+      liveLabel: "Visit Exergy Intelligence",
+    },
   },
   {
     year: "2026",
