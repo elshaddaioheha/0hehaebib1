@@ -466,7 +466,7 @@ section[id] {
     }
 }
 
-/* Portrait: rings orbit, the photo itself only drifts. */
+/* Static portrait rings, with optional orbiting markers. */
 .orbit {
     position: absolute;
     border-radius: 999px;
@@ -476,10 +476,13 @@ section[id] {
 .orbit-a {
     inset: -12%;
     border: 1px dashed rgb(12 22 35 / 0.42);
+}
+
+.orbit-animated .orbit-a {
     animation: orbit-spin 28s linear infinite;
 }
 
-.orbit-a::after {
+.orbit-animated .orbit-a::after {
     content: '';
     position: absolute;
     top: 6%;
@@ -495,6 +498,9 @@ section[id] {
 .orbit-b {
     inset: -22%;
     border: 1px solid rgb(12 22 35 / 0.14);
+}
+
+.orbit-animated .orbit-b {
     animation: orbit-spin 46s linear infinite reverse;
 }
 
@@ -508,7 +514,7 @@ section[id] {
     }
 }
 
-.orbit-b::after {
+.orbit-animated .orbit-b::after {
     content: '';
     position: absolute;
     right: 10%;

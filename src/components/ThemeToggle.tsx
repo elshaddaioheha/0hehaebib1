@@ -12,7 +12,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className="press fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 md:top-5 md:right-5 z-[9999] halo w-14 h-14 rounded-full grid place-items-center overflow-hidden bg-surface text-accent shadow-[inset_0_0_0_1px_rgb(var(--c-accent)/0.2),0_8px_24px_-8px_rgb(0_0_0/0.45)] hover:shadow-[inset_0_0_0_1px_rgb(var(--c-accent)/0.55),0_8px_24px_-8px_rgb(0_0_0/0.45)] cursor-pointer"
+      className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[9999] grid h-14 w-14 cursor-pointer place-items-center overflow-hidden rounded-full border border-accent/40 bg-surface text-accent transition-colors hover:border-accent md:right-5 md:top-5"
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span

@@ -45,7 +45,7 @@ export function Hero() {
   const nameOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.6, 0]);
 
   return (
-    <header ref={headerRef} className="p-3 md:p-6 min-h-[100svh] flex flex-col">
+    <header ref={headerRef} className="flex min-h-[max(100svh,30rem)] flex-col p-3 md:min-h-[max(100svh,36rem)] md:p-6">
       <div className="flex-1 accent-pattern rounded-[28px] md:rounded-[80px] relative overflow-hidden flex flex-col justify-between p-6 md:p-16">
         <div className="absolute inset-x-0 bottom-0 h-[62%] flex pointer-events-none" aria-hidden="true">
           <Decoration className="h-full w-1/2" color="12 22 35" fade="bottom" intensity={0.5} />
@@ -87,8 +87,8 @@ export function Hero() {
               opacity: { duration: 0.22, ease: EASE },
             }}
           >
-          <OrbitFrame className="w-48 md:w-64 lg:w-80">
-            <div className="h-48 w-48 overflow-hidden rounded-full border-4 border-ink/25 shadow-[0_24px_48px_-16px_rgb(12_22_35/0.55)] md:h-64 md:w-64 lg:h-80 lg:w-80">
+          <OrbitFrame className="w-[clamp(7rem,32svh,12rem)] md:w-[clamp(10rem,34svh,20rem)]" animated={false}>
+            <div className="aspect-square w-full overflow-hidden rounded-full border-4 border-ink/25 shadow-[0_24px_48px_-16px_rgb(12_22_35/0.55)]">
               <picture>
                 <source srcSet="/profile.webp" type="image/webp" />
                 <img
@@ -108,7 +108,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 md:bottom-12 lg:bottom-16"
+          className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 md:bottom-[clamp(2rem,8svh,4rem)]"
           initial="hidden"
           animate="show"
           variants={{
@@ -123,7 +123,7 @@ export function Hero() {
               hidden: { opacity: 0, y: 16 },
               show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
             }}
-            className="btn-pill btn-solid halo halo-card whitespace-nowrap bg-ink text-card"
+            className="inline-flex min-h-[50px] items-center gap-2 whitespace-nowrap rounded-full bg-ink px-7 py-3 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] text-card transition-colors hover:bg-oxford_navy-300"
           >
             Start a project <ArrowUpRight size={18} />
           </motion.a>
