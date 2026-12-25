@@ -35,7 +35,9 @@ export const about = {
   paragraphs: [
     "I’ve been building software since 2022. My work includes multi-platform POS integrations, biotech backend services, Paystack payments and platforms designed for low-bandwidth connections.",
     "I’m building Exergy Intelligence, a freight and landed-cost platform for fleets and importers, and learning Go for distributed systems.",
-    "I studied computer science fundamentals through Harvard CS50. Outside of software, I play five-string bass and engineer live audio.",
+    "I also take on client work through my own studio, 0to1 Dev Solutions, delivering websites and web apps for small businesses.",
+    "I started out as an IT administrator for a campus of schools and a hospital in Jos, and built my computer science and DSA foundations alongside it through Harvard CS50 on edX, Kaggle and freeCodeCamp. I also hold the Google Data Analytics Professional Certificate (Coursera, 2023).",
+    "Outside of software, I play five-string bass and engineer live audio.",
   ],
 } as const;
 

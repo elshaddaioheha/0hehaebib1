@@ -3,13 +3,13 @@
 **Full-Stack & Backend Software Engineer**
 
 Lagos, Nigeria (WAT, UTC+1) · Remote  
-[info@ohehaebibi.dev](mailto:info@ohehaebibi.dev) · [oheha.vercel.app](https://oheha.vercel.app/) · [github.com/elshaddaioheha](https://github.com/elshaddaioheha) · [linkedin.com/in/oheha-ebibi](https://linkedin.com/in/oheha-ebibi) · [x.com/0hehaebib1](https://x.com/0hehaebib1)
+[info@ohehaebibi.dev](mailto:info@ohehaebibi.dev) · [ohehaebibi.dev](https://ohehaebibi.dev/) · [github.com/elshaddaioheha](https://github.com/elshaddaioheha) · [linkedin.com/in/oheha-ebibi](https://linkedin.com/in/oheha-ebibi) · [x.com/0hehaebib1](https://x.com/0hehaebib1)
 
 Available for work.
 
 ## Summary
 
-Building software since 2022. I design and ship resilient web products, edge APIs, and distributed backends with TypeScript, Next.js, Node.js, Cloudflare Workers, Redis, and Docker. Currently building Exergy Intelligence, a corridor and landed-cost engine for volatile logistics markets, while learning Go for distributed systems.
+Building software since 2022, on a foundation of hands-on IT administration and a Google Data Analytics certificate. I design and ship resilient web products, edge APIs, and distributed backends with TypeScript, Next.js, Node.js, Cloudflare Workers, Redis, and Docker. Currently building Exergy Intelligence, a corridor and landed-cost engine for volatile logistics markets, while learning Go for distributed systems.
 
 Previously engineered multi-platform POS integrations, biotech backend infrastructure, Paystack payment rails, and low-bandwidth platforms.
 
@@ -17,7 +17,7 @@ Previously engineered multi-platform POS integrations, biotech backend infrastru
 
 **Core:** TypeScript · Next.js · Node.js · Fastify · Cloudflare Workers · PostgreSQL · Redis · Docker · Go (learning)
 
-**Also used:** React · Tailwind CSS · Express · Django · React Native · MongoDB · Supabase · Firebase · BullMQ · Zod · Paystack · GitHub Actions · Solidity · Hedera
+**Also used:** React · Tailwind CSS · Express · Django · React Native · MongoDB · Supabase · Firebase · BullMQ · Zod · Paystack · GitHub Actions · Solidity · Hedera · Linux (Ubuntu, Debian)
 
 ## Experience
 
@@ -31,40 +31,39 @@ Architecting a multi-tenant freight and landed-cost intelligence platform with N
 - Multi-tenant data layer with organisation isolation and role-based access for owners, fleet managers, procurement, and analysts.
 
 ### Software Engineer — Bolojar Technologies
-Full-time · Lagos, Nigeria · Apr 2026 — Present
+Full-time · Lagos, Nigeria · Apr 2026 — Nov 2026
 
-Building full-stack React and Node.js/Express applications, optimizing datastores, and containerizing deployments with Docker.
-
-- Building client frontends with React and backend services with Node.js and Express.
-- Configuring datastores across MongoDB, Supabase, and Firebase.
-- Containerizing local environments and deployment nodes with Docker.
+- Built client applications with React, backed by Node.js and Express services.
+- Configured MongoDB, Supabase and Firebase and used Docker for local and deployment environments.
+- Shipped a client product that reached 40,000 visitors in under 3 months.
 
 ### Backend Developer — AZ-Genes
 Part-time · Malaga, Spain (Remote) · Oct 2024 — Mar 2026
 
-Architected containerized Node.js backend services for regulated biotech workflows, hardened auth and logging, and built offline QA mock servers.
-
-- Containerized services with Docker so environments stayed consistent for regulated biotech data.
-- Built mock servers for offline QA so test runs continued when partner APIs were unavailable.
-- Hardened authentication and logging for compliance-oriented data flows.
+- Containerized Node.js services for regulated biotech workflows and hardened authentication and logging.
+- Improved database retrieval performance by about 40% through query optimization.
+- Built mock servers so offline QA could continue when partner APIs were unavailable.
 
 ### Contract Developer (Full-Stack) — The Oloja Foundation
-Contract · Remote · Nov 2025 — Jan 2026 · 3-month contract
+Contract · Remote · Nov 2025 — Jan 2026
 
-Delivered the official Next.js platform with Paystack recurring donor flows and edge-optimized media for low-bandwidth users.
+- Delivered the official Next.js platform with Paystack recurring donations and campaign pages for donor and partner reporting.
+- Used edge rendering and compressed media for constrained mobile connections, reaching a 90+ Lighthouse score.
 
-- Built Paystack-powered donor flows and recurring giving journeys.
-- Edge-rendered pages and compressed media kept delivery usable on constrained mobile connections.
-- Structured campaign pages for transparent reporting to donors and partners.
+### Freelance Full-Stack Developer — 0to1 Dev Solutions
+Freelance · Remote · 2022 — Present
 
-### Data Entry & AI Contributor — Telus International
-Part-time · Remote · May 2022 — Aug 2023
+- Scope, price and deliver websites and web apps for small businesses under my own studio, 0to1 Dev Solutions.
+- Shipped marketplaces, payment flows and AI text-processing apps for clients and my own products with React, Next.js, Node.js and Flask.
+- Design REST APIs and database schemas, integrate third-party services and deploy with Docker.
 
-Started in tech validating high-precision AI training datasets under strict QA checklists and tight SLAs.
+### IT Administrator — Haven of Hope
+Full-time · Jos, Nigeria · Feb 2022 — Jul 2023
 
-- Validated large datasets for model training with a focus on accuracy and consistency.
-- Followed rigorous QA checklists to keep error rates low across deliverables.
-- Worked with distributed teams to keep labeling workflows on schedule.
+- Ran IT for a campus of schools and a hospital: installed and maintained Windows, Ubuntu and Debian machines and fixed staff hardware and software faults.
+- Maintained student and staff databases and compiled examination results.
+- Organized financial and pharmacy records so staff could find and update them faster.
+- Built computer science and data structures & algorithms foundations in parallel through edX (Harvard CS50) and Kaggle.
 
 ## Selected Projects
 
@@ -135,16 +134,10 @@ School-fee payment gateway for parents and onboarded schools, built for peak-ter
 
 - Stack: React, TypeScript, Firebase, Node.js.
 
-### The Oloja Foundation
-2025 · [theolojafoundation.vercel.app](https://theolojafoundation.vercel.app)
+## Education & Certifications
 
-Non-profit site with Paystack recurring donations and compressed media for slow networks.
-
-- Stack: Next.js, TypeScript, Paystack, Vercel.
-
-## Education
-
-Harvard CS50 — computer science fundamentals (self-directed). Continuing through open-source work and shipped products.
+- Google Data Analytics Professional Certificate · Coursera · Jul — Nov 2023
+- Computer science and DSA (self-study) · Harvard CS50 on edX, Kaggle and freeCodeCamp · 2022 — 2024
 
 ## Additional
 
