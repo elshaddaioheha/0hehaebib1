@@ -42,7 +42,7 @@ export const skillCategories = [
   },
   {
     category: "DevOps & Testing",
-    skills: ["Docker", "Vercel", "GitHub Actions", "Vitest"],
+    skills: ["Docker", "Vercel", "GitHub Actions", "Vitest", "Linux (Ubuntu, Debian)"],
   },
   {
     category: "Currently learning",
@@ -120,13 +120,13 @@ export const experiences: ExperienceItem[] = [
   {
     company: "Bolojar Technologies",
     role: "Software Engineer (Full-time)",
-    period: "Apr 2026 - Present",
+    period: "Apr 2026 - Nov 2026",
     location: "Lagos, Nigeria",
-    desc: "Developing scalable full-stack applications with JavaScript, optimizing databases, and orchestrating containerized pipelines.",
+    desc: "Built full-stack client applications with React and Node.js/Express, backed by MongoDB, Supabase and Firebase.",
     highlights: [
-      "Building client frontends with React.js and backend service engines with Node.js/Express.",
-      "Configuring datastores across MongoDB, Supabase, and Firebase.",
-      "Containerizing local environments and deployment nodes using Docker.",
+      "Built client applications with React, backed by Node.js and Express services.",
+      "Configured MongoDB, Supabase and Firebase and used Docker for local and deployment environments.",
+      "Shipped a client product that reached 40,000 visitors in under 3 months.",
     ],
   },
   {
@@ -136,9 +136,9 @@ export const experiences: ExperienceItem[] = [
     location: "Málaga, Spain (Remote)",
     desc: "Built containerized Node.js backend services and offline QA tools for regulated biotech workflows.",
     highlights: [
-      "Containerized services with Docker to standardize environments for regulated biotech data.",
-      "Mock servers enable offline QA, unblocking test runs when partner APIs are unavailable.",
-      "Hardened auth and logging for compliance-oriented data flows.",
+      "Containerized Node.js services for regulated biotech workflows and hardened authentication and logging.",
+      "Improved database retrieval performance by about 40% through query optimization.",
+      "Built mock servers so offline QA could continue when partner APIs were unavailable.",
     ],
   },
   {
@@ -148,33 +148,33 @@ export const experiences: ExperienceItem[] = [
     location: "Remote",
     desc: "Delivered the official Next.js platform with recurring donations and media optimized for low-bandwidth users.",
     highlights: [
-      "Built Paystack-powered donor flows and recurring giving journeys.",
-      "Edge-rendered pages and media optimization keep TTFB low for emerging markets.",
-      "Structured campaign pages for transparent reporting to donors and partners.",
+      "Delivered the official Next.js platform with Paystack recurring donations and campaign pages for donor and partner reporting.",
+      "Used edge rendering and compressed media for constrained mobile connections, reaching a 90+ Lighthouse score.",
     ],
   },
   {
-    company: "Freelance",
-    role: "Software Engineer (Part-time)",
-    period: "Jan 2025 - Present",
+    company: "0to1 Dev Solutions",
+    role: "Freelance Full-Stack Developer",
+    period: "2022 - Present",
     location: "Remote",
-    desc: "Delivering React, Next.js and Node.js applications for clients, from marketing sites to payment platforms.",
+    desc: "My own studio: scoping, pricing and delivering websites and web apps for small businesses.",
     highlights: [
-      "Delivered performance-focused React and Next.js frontends with Tailwind CSS and TypeScript.",
-      "Shipped Node.js/Express backends and Dockerized environments with repeatable deploys.",
-      "Built escrow and verification features for marketplace clients, including Hedera-based integrations.",
+      "Scope, price and deliver websites and web apps for small businesses under my own studio, 0to1 Dev Solutions.",
+      "Shipped marketplaces, payment flows and AI text-processing apps for clients and my own products with React, Next.js, Node.js and Flask.",
+      "Design REST APIs and database schemas, integrate third-party services and deploy with Docker.",
     ],
   },
   {
-    company: "Telus International",
-    role: "Data Entry & AI Contributor (Part-time)",
-    period: "May 2022 - Aug 2023",
-    location: "Remote",
-    desc: "High-precision data validation for AI models.",
+    company: "Haven of Hope",
+    role: "IT Administrator (Full-time)",
+    period: "Feb 2022 - Jul 2023",
+    location: "Jos, Nigeria",
+    desc: "Ran IT for a campus of schools and a hospital while building my computer science foundations.",
     highlights: [
-      "Validated large datasets for model training with a focus on accuracy and consistency.",
-      "Followed rigorous QA checklists to keep error rates low across deliverables.",
-      "Collaborated with distributed teams to unblock labeling workflows on tight SLAs.",
+      "Installed and maintained Windows, Ubuntu and Debian machines and fixed staff hardware and software faults.",
+      "Maintained student and staff databases and compiled examination results.",
+      "Organized financial and pharmacy records so staff could find and update them faster.",
+      "Built computer science and data structures & algorithms foundations in parallel through edX (Harvard CS50) and Kaggle.",
     ],
   },
 ];
@@ -311,20 +311,6 @@ export const projects: ProjectItem[] = [
       "Fast, low-friction checkout tuned for mobile parents and guardians.",
     ],
     media: { src: "/breezefee.webp", alt: "Breezefee payment flow", width: 1280, height: 728 },
-  },
-  {
-    year: "2024",
-    title: "The Oloja Foundation",
-    desc: "Non-profit platform handling donor payments with Paystack and performant content delivery.",
-    category: "fullstack",
-    link: "https://theolojafoundation.vercel.app",
-    techStack: ["Next.js", "TypeScript", "Tailwind", "Paystack", "Vercel"],
-    achievements: [
-      "Multi-donor checkout with Paystack to simplify recurring giving.",
-      "Optimized hero and gallery media for fast loads on slow networks.",
-      "Content structure tailored for campaigns and reporting to stakeholders.",
-    ],
-    media: { src: "/gallery-oloja.png", alt: "Oloja Foundation homepage", width: 1024, height: 477 },
   },
 ];
 
